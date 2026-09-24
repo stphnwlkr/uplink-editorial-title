@@ -1126,6 +1126,15 @@
 			setIsOpen(true);
 		}
 
+		function toggleEditor() {
+			if (isOpen) {
+				closeEditor();
+				return;
+			}
+
+			openEditor();
+		}
+
 		function closeEditor() {
 			setColorPopoverOpen(false);
 			setClassPopoverOpen(false);
@@ -1179,8 +1188,7 @@
 							ref: setPopoverAnchor,
 							type: 'button',
 							className: 'uplink-editorial-title__trigger' + (isFallback ? ' is-fallback' : ''),
-							onClick: openEditor,
-							onFocus: openEditor,
+							onClick: toggleEditor,
 							'aria-expanded': isOpen,
 							'aria-haspopup': 'dialog',
 							'aria-label': __('Edit editorial display title', 'uplink-editorial-title'),
@@ -1227,7 +1235,11 @@
 								resize: false,
 								expandOnMobile: true,
 								focusOnMount: false,
-								onFocusOutside: () => {},
+								onFocusOutside: () => {
+									if (!colorPopoverOpen && !classPopoverOpen) {
+										closeEditor();
+									}
+								},
 								onClose: closeEditor,
 								className: 'uplink-editorial-title__popover',
 							},
@@ -1238,6 +1250,17 @@
 									role: 'dialog',
 									'aria-label': __('Editorial title editor', 'uplink-editorial-title'),
 								},
+								el(
+									'div',
+									{ className: 'uplink-editorial-title__popover-header' },
+									el('strong', null, __('Editorial title', 'uplink-editorial-title')),
+									el(Button, {
+										icon: 'no-alt',
+										label: __('Close editorial title editor', 'uplink-editorial-title'),
+										className: 'uplink-editorial-title__popover-close',
+										onClick: closeEditor,
+									})
+								),
 								FORMAT_CONTROLS.length
 									? el(
 										Toolbar,

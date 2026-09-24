@@ -1,6 +1,6 @@
 # Uplink Editorial Title
 
-**Version:** 1.1.2
+**Version:** 1.1.3
 **Requires WordPress:** 7.0+
 **Tested through:** 7.1
 **Requires PHP:** 8.3+
