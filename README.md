@@ -1,8 +1,8 @@
 # Uplink Editorial Title
 
-**Version:** 1.1.3
+**Version:** 1.1.4
 **Requires WordPress:** 7.0+
-**Tested through:** 7.1
+**Tested through:** 7.2
 **Requires PHP:** 8.3+
 
 Uplink Editorial Title provides an optional, safely formatted display title while leaving the canonical WordPress title untouched.
